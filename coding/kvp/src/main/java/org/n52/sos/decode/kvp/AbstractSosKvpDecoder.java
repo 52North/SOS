@@ -213,14 +213,14 @@ public abstract class AbstractSosKvpDecoder<R extends OwsServiceRequest> extends
     }
 
     protected Time decodeTime(String name, String value) throws DecodingException {
-        String[] times = name.split("/");
+        String[] times = value.split("/");
         switch (times.length) {
             case 1:
                 return decodeTimeInstant(name, value);
             case 2:
                 return decodeTimePeriod(name, times);
             default:
-                throw new DecodingException(value, "The time parameter value is not valid!");
+                throw new DecodingException(name, "The time parameter value is not valid!");
         }
     }
 
